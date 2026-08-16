@@ -15,21 +15,26 @@ composer create-project contributte/api-skeleton acme
 cd acme
 make init
 make project
+```
+
+`make init` creates `config/local.neon` from `config/local.neon.example`. `make project` installs dependencies and prepares writable runtime directories.
+
+## Run and verify the API
+
+```bash
 make dev
 ```
 
-`make init` creates `config/local.neon` from `config/local.neon.example`. The development server listens on `http://localhost:8000`.
+The development server listens on <http://localhost:8000>. In another terminal, verify it:
 
-## API endpoints
+```bash
+curl http://localhost:8000/api/_/ping
+# pong
+```
 
-- `GET http://localhost:8000/api/_/ping`
-- `GET http://localhost:8000/api/_/apidoc`
-- `GET|POST http://localhost:8000/api/v1/product`
-- `GET|PUT|DELETE http://localhost:8000/api/v1/product/<uuid>`
+## API discovery
 
-## Docker
-
-The Makefile provides `make docker-up`, which runs `docker compose up`.
+Open <http://localhost:8000/api/_/apidoc> to discover the available API routes and their request and response schemas.
 
 ## Development
 
