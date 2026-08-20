@@ -6,37 +6,41 @@ Example native Nette API project using [contributte/api](https://github.com/cont
 
 - PHP 8.4 or newer
 - [Composer](https://getcomposer.org/)
-- `make` for the provided development commands
 
-## Create a project
+## Create the native Nette API
+
+Create the distributed project, copy its local configuration, and prepare writable runtime directories:
 
 ```bash
 composer create-project contributte/api-skeleton acme
 cd acme
-make init
-make project
+cp config/local.neon.example config/local.neon
+mkdir -p var/tmp var/log
+chmod 0777 var/tmp var/log
 ```
 
-`make init` creates `config/local.neon` from `config/local.neon.example`. `make project` installs dependencies and prepares writable runtime directories.
+The package distribution excludes the repository `Makefile`, so setup uses the direct commands above. Composer already installs dependencies during project creation.
 
 ## Run and verify the API
 
 ```bash
-make dev
+NETTE_DEBUG=1 NETTE_ENV=dev php -S 0.0.0.0:8000 -t www www/index.php
 ```
 
-The development server listens on <http://localhost:8000>. In another terminal, verify it:
+Passing `www/index.php` as the router lets the PHP development server handle API paths; the repository `make dev` target omits it. The server listens on <http://localhost:8000>. In another terminal, verify it:
 
 ```bash
 curl http://localhost:8000/api/_/ping
 # pong
 ```
 
-## API discovery
+## Discover the API contract
 
 Open <http://localhost:8000/api/_/apidoc> to discover the available API routes and their request and response schemas.
 
-## Development
+## Develop the repository checkout
+
+Repository contributors can use these Make targets; they are not included in projects installed from the package distribution:
 
 ```bash
 make qa       # coding standard and static analysis
