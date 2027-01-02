@@ -2,7 +2,7 @@
 
 <p align=center>
   <a href="https://github.com/contributte/api-skeleton/actions"><img src="https://badgen.net/github/checks/contributte/api-skeleton/master"></a>
-  <a href="https://coveralls.io/r/contributte/api-skeleton"><img src="https://badgen.net/coveralls/c/github/contributte/api-skeleton"></a>
+  <a href="https://codecov.io/gh/contributte/api-skeleton"><img src="https://badgen.net/codecov/c/github/contributte/api-skeleton"></a>
   <a href="https://packagist.org/packages/contributte/api-skeleton"><img src="https://badgen.net/packagist/dm/contributte/api-skeleton"></a>
   <a href="https://packagist.org/packages/contributte/api-skeleton"><img src="https://badgen.net/packagist/v/contributte/api-skeleton"></a>
 </p>
